@@ -1,0 +1,479 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import { buildAbsoluteUrl, vatLoomConfig } from "../../site-config";
+import {
+	formatSampleAmount,
+	priorQuarterCorrections,
+	sameQuarterRefunds,
+	sampleReportRows,
+	sampleReportTotals,
+	sampleReviewFlags
+} from "../../data/sample-report";
+
+const path = `${vatLoomConfig.path}sample-report/`;
+const pageTitle = `Sample OSS VAT report | ${vatLoomConfig.productName}`;
+const pageDescription =
+	"A sample VatLoom OSS report for Q3 2026 with country-and-rate totals, refund corrections, review flags, and CSV or XLSX exports.";
+const pageUrl = buildAbsoluteUrl(path);
+const structuredData = pageUrl
+	? {
+			"@context": "https://schema.org",
+			"@type": "WebPage",
+			name: pageTitle,
+			description: pageDescription,
+			url: pageUrl,
+			isPartOf: buildAbsoluteUrl(vatLoomConfig.path)
+		}
+	: [];
+---
+
+<PageLayout
+	title={pageTitle}
+	description={pageDescription}
+	pathname={path}
+	eyebrow="VatLoom"
+	heading="Sample OSS report"
+	intro="A Q3 2026 example for a Shopify store dispatching from the Netherlands. The figures and order numbers are invented."
+	structuredData={structuredData}
+>
+	<article class="sample-report-sheet">
+		<header class="report-header">
+			<div>
+				<p class="report-period">Q3 2026 · EUR</p>
+				<p class="report-meta">Member State of dispatch: Netherlands</p>
+			</div>
+			<p class="report-badge">Illustrative figures only</p>
+		</header>
+
+		<section class="report-section" aria-labelledby="summary-heading">
+			<h2 id="summary-heading">Summary by country and rate</h2>
+			<p class="report-section-copy">
+				Taxable amounts, VAT, and gross revenue by destination country and exact VAT rate.
+			</p>
+			<div class="table-scroll">
+				<table>
+					<caption class="sr-only">Sample EU OSS summary by destination country</caption>
+					<thead>
+						<tr>
+							<th scope="col">Country / rate</th>
+							<th scope="col">Taxable</th>
+							<th scope="col">VAT</th>
+							<th scope="col">Gross</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							sampleReportRows.map((row) => (
+								<tr>
+									<th scope="row">
+										<span class="cell-primary">{row.country}</span>
+										<span class="cell-secondary">{row.rate}</span>
+									</th>
+									<td>{formatSampleAmount(row.taxable)}</td>
+									<td>{formatSampleAmount(row.vat)}</td>
+									<td>{formatSampleAmount(row.gross)}</td>
+								</tr>
+							))
+						}
+					</tbody>
+					<tfoot>
+						<tr>
+							<th scope="row">Total</th>
+							<td>{formatSampleAmount(sampleReportTotals.taxable)}</td>
+							<td>{formatSampleAmount(sampleReportTotals.vat)}</td>
+							<td>{formatSampleAmount(sampleReportTotals.gross)}</td>
+						</tr>
+					</tfoot>
+				</table>
+			</div>
+			<p class="report-note">
+				These totals include the same-quarter refunds below. Later refunds are shown
+				separately as corrections.
+			</p>
+		</section>
+
+		<section class="report-section" aria-labelledby="refunds-heading">
+			<h2 id="refunds-heading">Refunds and corrections</h2>
+			<p class="report-section-copy">
+				Same-quarter refunds reduce this quarter. Refunds for an earlier quarter are recorded
+				as corrections to that period.
+			</p>
+
+			<h3>Same-quarter refunds (included in Q3 totals)</h3>
+			<div class="table-scroll">
+				<table>
+					<caption class="sr-only">Same-quarter refunds included in Q3 2026</caption>
+					<thead>
+						<tr>
+							<th scope="col">Refund</th>
+							<th scope="col">Country / rate</th>
+							<th scope="col">Taxable</th>
+							<th scope="col">VAT</th>
+							<th scope="col">Gross</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							sameQuarterRefunds.map((refund) => (
+								<tr>
+									<th scope="row">
+										<span class="cell-primary">Order {refund.orderId}</span>
+										<span class="cell-secondary">Refunded {refund.date}</span>
+									</th>
+									<td>
+										<span class="cell-primary">{refund.country}</span>
+										<span class="cell-secondary">{refund.rate}</span>
+									</td>
+									<td>{formatSampleAmount(refund.taxable)}</td>
+									<td>{formatSampleAmount(refund.vat)}</td>
+									<td>{formatSampleAmount(refund.gross)}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+
+			<h3>Corrections to earlier quarters</h3>
+			<div class="table-scroll">
+				<table>
+					<caption class="sr-only">Prior-quarter refund corrections</caption>
+					<thead>
+						<tr>
+							<th scope="col">Correction</th>
+							<th scope="col">Country / rate</th>
+							<th scope="col">Taxable</th>
+							<th scope="col">VAT</th>
+							<th scope="col">Gross</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							priorQuarterCorrections.map((correction) => (
+								<tr>
+									<th scope="row">
+										<span class="cell-primary">Order {correction.orderId}</span>
+										<span class="cell-secondary">
+											{correction.originalPeriod} sale · refunded {correction.date}
+										</span>
+									</th>
+									<td>
+										<span class="cell-primary">{correction.country}</span>
+										<span class="cell-secondary">{correction.rate}</span>
+									</td>
+									<td>{formatSampleAmount(correction.taxable)}</td>
+									<td>{formatSampleAmount(correction.vat)}</td>
+									<td>{formatSampleAmount(correction.gross)}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="report-section" aria-labelledby="flags-heading">
+			<h2 id="flags-heading">Review flags ({sampleReviewFlags.length})</h2>
+			<p class="report-section-copy">
+				Orders that need a second look before you rely on the totals.
+			</p>
+			<div class="table-scroll">
+				<table>
+					<caption class="sr-only">Sample orders flagged for review</caption>
+					<thead>
+						<tr>
+							<th scope="col">Order</th>
+							<th scope="col">Country / rate</th>
+							<th scope="col">Review flag</th>
+							<th scope="col">Detail</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							sampleReviewFlags.map((flag) => (
+								<tr>
+									<th scope="row">
+										<span class="cell-primary">Order {flag.orderId}</span>
+										<span class="cell-secondary">{flag.date}</span>
+									</th>
+									<td>
+										<span class="cell-primary">{flag.country}</span>
+										<span class="cell-secondary">{flag.rate}</span>
+									</td>
+									<td class="cell-flag">{flag.issue}</td>
+									<td class="cell-detail">{flag.detail}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="report-section" aria-labelledby="exports-heading">
+			<h2 id="exports-heading">Exports</h2>
+			<p class="report-section-copy">
+				Download the summary and working papers as CSV or XLSX files.
+			</p>
+			<ul class="export-list" aria-label="Available export formats">
+				<li>CSV</li>
+				<li>XLSX</li>
+			</ul>
+		</section>
+
+		<footer class="report-footer">
+			<p>
+				VatLoom prepares reporting figures and working papers. It does not file or submit the
+				OSS return, and it is not tax advice.
+			</p>
+		</footer>
+	</article>
+
+	<section class="sample-report-actions">
+		<div class="sample-report-buttons">
+			<a
+				class="button button-primary"
+				href={vatLoomConfig.listingUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Start your {vatLoomConfig.trialDays}-day free trial
+			</a>
+			<a class="button button-secondary" href={vatLoomConfig.path}>Back to VatLoom</a>
+		</div>
+		<p class="sample-report-support">
+			Questions? <a href={vatLoomConfig.supportUrl}>Read the support page</a>.{" "}
+			<a
+				href={vatLoomConfig.privacyUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				VatLoom app privacy
+			</a>.
+		</p>
+	</section>
+</PageLayout>
+
+<style>
+	.sample-report-sheet {
+		padding: clamp(1.25rem, 3vw, 2.5rem);
+		background: var(--color-card-panel);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-l);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.report-header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--space-4);
+		flex-wrap: wrap;
+		padding-bottom: var(--space-6);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.report-period {
+		margin: var(--space-2) 0 0;
+		font-family: "Instrument Serif", serif;
+		font-size: 2.25rem;
+		line-height: 1;
+		letter-spacing: -0.03em;
+	}
+
+	.report-meta {
+		margin: var(--space-3) 0 0;
+		color: var(--color-muted);
+		font-size: 0.9rem;
+	}
+
+	.report-badge {
+		margin: 0;
+		padding: 0.35rem 0.7rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		color: var(--color-muted);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.report-section {
+		padding: var(--space-8) 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.report-section h2 {
+		margin: 0;
+		font-family: "Instrument Serif", serif;
+		font-size: clamp(2rem, 3.5vw, 2.75rem);
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: -0.03em;
+	}
+
+	.report-section h3 {
+		margin: var(--space-6) 0 var(--space-3);
+		font-size: 0.95rem;
+	}
+
+	.report-section-copy {
+		max-width: 46rem;
+		margin: var(--space-3) 0 var(--space-4);
+		color: var(--color-muted);
+		line-height: 1.7;
+	}
+
+	.report-note {
+		margin: var(--space-4) 0 0;
+		color: var(--color-muted);
+		font-size: 0.85rem;
+		line-height: 1.6;
+	}
+
+	.table-scroll {
+		overflow-x: auto;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.88rem;
+	}
+
+	th,
+	td {
+		padding: 0.75rem 0.5rem;
+		border-bottom: 1px solid var(--color-border);
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+		vertical-align: top;
+		white-space: nowrap;
+	}
+
+	thead th {
+		color: var(--color-muted);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	thead th:first-child,
+	tbody th,
+	tfoot th {
+		text-align: left;
+	}
+
+	tbody th,
+	tfoot th {
+		font-weight: 700;
+	}
+
+	tbody td {
+		color: var(--color-muted);
+	}
+
+	tfoot th,
+	tfoot td {
+		border-bottom: 0;
+		color: var(--color-ink);
+		font-weight: 700;
+	}
+
+	.cell-primary,
+	.cell-secondary {
+		display: block;
+	}
+
+	.cell-primary {
+		color: var(--color-ink);
+		font-weight: 700;
+	}
+
+	.cell-secondary {
+		margin-top: 0.15rem;
+		color: var(--color-muted);
+		font-size: 0.78rem;
+		font-weight: 400;
+	}
+
+	.cell-flag {
+		color: var(--color-accent-deep);
+		font-weight: 700;
+	}
+
+	.cell-detail {
+		white-space: normal;
+		text-align: left;
+	}
+
+	.export-list {
+		display: flex;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.export-list li {
+		padding: 0.35rem 0.65rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		color: var(--color-muted);
+		font-size: 0.76rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+	}
+
+	.report-footer {
+		padding-top: var(--space-6);
+	}
+
+	.report-footer p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.85rem;
+		line-height: 1.6;
+	}
+
+	.sample-report-actions {
+		margin-top: var(--space-8);
+	}
+
+	.sample-report-buttons {
+		display: flex;
+		gap: var(--space-4);
+		flex-wrap: wrap;
+	}
+
+	.sample-report-support {
+		margin: var(--space-6) 0 0;
+		color: var(--color-muted);
+		font-size: 0.9rem;
+	}
+
+	@media (max-width: 640px) {
+		.report-period {
+			font-size: 1.9rem;
+		}
+
+		th,
+		td {
+			padding: 0.65rem 0.4rem;
+		}
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+</style>

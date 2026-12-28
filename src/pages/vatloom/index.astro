@@ -128,10 +128,12 @@ const structuredData = pageUrl
 				>
 					{primaryLabel}
 				</a>
-				<a class="button button-secondary" href="#sample-report">See a sample report</a>
+				<a class="button button-secondary" href={`${vatLoomConfig.path}sample-report/`}>
+					See a full sample report
+				</a>
 			</div>
 		</div>
-		<div class="product-hero-report" id="sample-report">
+		<div class="product-hero-report">
 			<SampleReport />
 		</div>
 	</section>
@@ -426,10 +428,6 @@ const structuredData = pageUrl
 		gap: var(--space-4);
 		flex-wrap: wrap;
 		margin-top: var(--space-8);
-	}
-
-	.product-hero-report {
-		scroll-margin-top: var(--space-8);
 	}
 
 	.product-section {

@@ -23,6 +23,7 @@ VatLoom is live on the Shopify App Store. Its public page lives at `/vatloom/` a
 
 - `listingUrl` is the Shopify App Store listing. Every primary CTA on the homepage and the VatLoom page points to it and advertises the 14-day free trial.
 - `privacyUrl` is the VatLoom app privacy policy. `supportUrl` is the VatLoom support page.
+- `/vatloom/sample-report/` is a synthetic, clearly labeled illustrative report built from `src/data/sample-report.ts`. Keep it aligned with the sample summary in the hero and with the features claimed on the landing page.
 - The launch-update signup has been removed now that VatLoom is live. The page no longer collects emails.
 - The VatLoom page build fails if `listingUrl`, `privacyUrl`, or `supportUrl` is missing.
 
