@@ -19,14 +19,10 @@ export const siteConfig = {
 	}
 } as const;
 
-type VatLoomStatus = "review" | "live";
-
 interface VatLoomConfig {
 	productName: string;
 	path: string;
-	status: VatLoomStatus;
 	listingUrl: string;
-	buttondownUsername: string;
 	privacyUrl: string;
 	supportUrl: string;
 	trialDays: number;
@@ -40,9 +36,7 @@ interface VatLoomConfig {
 export const vatLoomConfig: VatLoomConfig = {
 	productName: "VatLoom",
 	path: "/vatloom/",
-	status: "review",
-	listingUrl: "",
-	buttondownUsername: "eclecticbyte",
+	listingUrl: "https://apps.shopify.com/vatloom-oss-vat-reports",
 	privacyUrl: "https://vatloom-public.proptech.workers.dev/privacy",
 	supportUrl: "https://vatloom-public.proptech.workers.dev/support",
 	trialDays: 14,
@@ -115,7 +109,7 @@ export const projects: readonly Project[] = [
 		description:
 			"Organizes Shopify orders and refunds into country-and-rate OSS summaries and exportable working papers.",
 		tags: ["Shopify", "EU OSS", "Reporting"],
-		availability: vatLoomConfig.status === "live" ? "Live" : "In Shopify review",
+		availability: "Live",
 		featured: true,
 		link: {
 			href: vatLoomConfig.path,

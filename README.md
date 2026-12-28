@@ -19,22 +19,12 @@ The Video Compressor address is also stored in `videoCompressorConfig.supportEma
 
 ## VatLoom Landing Page
 
-VatLoom is a Shopify app. Its public page lives at `/vatloom/` and is configured in `vatLoomConfig` in `src/site-config.ts`.
+VatLoom is live on the Shopify App Store. Its public page lives at `/vatloom/` and is configured in `vatLoomConfig` in `src/site-config.ts`.
 
-- `status: "review"` shows the launch-update form and the “In Shopify review” status on both the homepage and the VatLoom page.
-- `status: "live"` requires `listingUrl`; the build fails if it is missing. The primary CTA becomes the Shopify install link with the 14-day trial.
-- `buttondownUsername` is required while VatLoom is in review; the build fails if it is missing. The form posts directly to Buttondown and uses the `vatloom` tag.
+- `listingUrl` is the Shopify App Store listing. Every primary CTA on the homepage and the VatLoom page points to it and advertises the 14-day free trial.
 - `privacyUrl` is the VatLoom app privacy policy. `supportUrl` is the VatLoom support page.
-- The launch form links to the site privacy policy at `/privacy/`. That page must cover launch-update email collection and Buttondown before the form is published.
-
-To enable the embedded launch-update form:
-
-1. Create and confirm a Buttondown account, enable double opt-in, and check that the newsletter URL resolves.
-2. Set `buttondownUsername`; point `privacyUrl` and `supportUrl` at the live VatLoom app pages.
-3. Confirm `/privacy/` accurately describes the launch-update emails and Buttondown.
-4. Rebuild and test the signup, confirmation, and unsubscribe flow.
-
-Buttondown reviews new accounts before they can collect subscribers or publish the newsletter page. The launch form will not complete signups until Buttondown approves the account.
+- The launch-update signup has been removed now that VatLoom is live. The page no longer collects emails.
+- The VatLoom page build fails if `listingUrl`, `privacyUrl`, or `supportUrl` is missing.
 
 VatLoom’s page must not claim filing, tax advice, collaboration, multi-store support, threshold monitoring, or a privacy guarantee that has not been verified. The sample report is illustrative and must stay labeled as such. Merchant case-study material and screenshots require merchant approval before publication.
 
