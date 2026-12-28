@@ -64,7 +64,7 @@ Recommended Pages settings:
 
 Required environment variables:
 
-- `SITE_URL`: your production site URL, for example `https://eclecticbyte.com`
+- `SITE_URL`: your production site URL, for example `https://www.eclecticbyte.com`
 
 Notes:
 
@@ -81,4 +81,4 @@ After pushing a finished feature or bugfix branch, run from that branch:
 npm run deploy:staging
 ```
 
-The script builds with `SITE_URL` defaulting to `https://eclectic-byte.pages.dev` and uploads `dist` with `wrangler pages deploy dist --project-name=eclectic-byte --branch=staging`. Verify the changed route on `https://staging.eclectic-byte.pages.dev` before merging to `main`.
+The script builds with `SITE_URL` defaulting to `https://www.eclecticbyte.com` and uploads `dist` with `wrangler pages deploy dist --project-name=eclectic-byte --branch=staging`. Verify the changed route on `https://staging.eclectic-byte.pages.dev` before merging to `main`.

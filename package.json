@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy:staging": "SITE_URL=${SITE_URL:-https://eclectic-byte.pages.dev} npm run build && wrangler pages deploy dist --project-name=eclectic-byte --branch=staging",
+    "deploy:staging": "SITE_URL=${SITE_URL:-https://www.eclecticbyte.com} npm run build && wrangler pages deploy dist --project-name=eclectic-byte --branch=staging",
     "astro": "astro"
   },
   "dependencies": {
