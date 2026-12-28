@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy:staging": "SITE_URL=${SITE_URL:-https://eclectic-byte.pages.dev} npm run build && wrangler pages deploy dist --project-name=eclectic-byte --branch=staging",
     "astro": "astro"
   },
   "dependencies": {
@@ -17,5 +18,8 @@
   },
   "overrides": {
     "vite": "^7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }

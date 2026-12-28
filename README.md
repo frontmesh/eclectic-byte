@@ -69,3 +69,15 @@ Notes:
 
 - Node is pinned for Pages builds via [`.node-version`](/Users/vv/Projects/Marketing/eclectic-byte/.node-version) because Pages does not use `package.json` `engines` detection for build image version selection.
 - Do not add a Pages `wrangler.toml` or `wrangler.jsonc` unless you intentionally move this project to Wrangler-managed deployment or Pages Functions config. The current setup is for dashboard Git integration.
+
+## Staging
+
+Staging uses a direct Cloudflare Pages deployment to the `staging` branch of the `eclectic-byte` project. The stable alias is `https://staging.eclectic-byte.pages.dev`.
+
+After pushing a finished feature or bugfix branch, run from that branch:
+
+```sh
+npm run deploy:staging
+```
+
+The script builds with `SITE_URL` defaulting to `https://eclectic-byte.pages.dev` and uploads `dist` with `wrangler pages deploy dist --project-name=eclectic-byte --branch=staging`. Verify the changed route on `https://staging.eclectic-byte.pages.dev` before merging to `main`.
