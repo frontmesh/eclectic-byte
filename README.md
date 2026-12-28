@@ -72,4 +72,12 @@ Notes:
 
 ## Staging
 
-There is no separate staging project or `staging` branch. Pushing a finished feature or bugfix branch creates a Cloudflare Pages preview deployment, which is used as staging. Find its URL with `wrangler pages deployment list --project-name eclectic-byte` and use the deployment URL (`https://<deployment-id>.eclectic-byte.pages.dev/`). Branch aliases such as `feature.eclectic-byte.pages.dev` are not reliable for every branch. Before merging to `main`, verify the changed route on the deployment URL. If the preview build does not start automatically, trigger it from the Cloudflare Pages dashboard.
+Staging uses a direct Cloudflare Pages deployment to the `staging` branch of the `eclectic-byte` project. The stable alias is `https://staging.eclectic-byte.pages.dev`.
+
+After pushing a finished feature or bugfix branch, run from that branch:
+
+```sh
+npm run deploy:staging
+```
+
+The script builds with `SITE_URL` defaulting to `https://eclectic-byte.pages.dev` and uploads `dist` with `wrangler pages deploy dist --project-name=eclectic-byte --branch=staging`. Verify the changed route on `https://staging.eclectic-byte.pages.dev` before merging to `main`.
