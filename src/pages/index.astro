@@ -15,16 +15,6 @@ import {
 const pageTitle = `${siteConfig.siteName} — ${siteConfig.siteTagline}`;
 const pageDescription = siteConfig.siteDescription;
 const websiteUrl = buildAbsoluteUrl("/");
-const isVatLoomLive = vatLoomConfig.status === "live";
-const vatLoomStatusLabel = isVatLoomLive ? "Available now" : "In Shopify review";
-const vatLoomPanelExternal = isVatLoomLive && Boolean(vatLoomConfig.listingUrl);
-let vatLoomPanelHref = `${vatLoomConfig.path}#launch-list`;
-let vatLoomPanelLabel = "Get the launch email";
-
-if (vatLoomPanelExternal) {
-	vatLoomPanelHref = vatLoomConfig.listingUrl;
-	vatLoomPanelLabel = "Start free trial";
-}
 const blogPosts = (await getCollection("blog", ({ data }) => !data.draft))
 	.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
 	.slice(0, 3);
@@ -44,7 +34,8 @@ const structuredData = websiteUrl
 				applicationCategory: "BusinessApplication",
 				operatingSystem: "Shopify Admin",
 				description: vatLoomConfig.description,
-				url: buildAbsoluteUrl(vatLoomConfig.path)
+				url: buildAbsoluteUrl(vatLoomConfig.path),
+				installUrl: vatLoomConfig.listingUrl
 			},
 			{
 				"@context": "https://schema.org",
@@ -91,15 +82,15 @@ const structuredData = websiteUrl
 		<aside class="hero-panel" aria-labelledby="current-product-title">
 			<div class="panel-chip">Currently</div>
 			<h2 id="current-product-title">{vatLoomConfig.productName}</h2>
-			<p class="panel-status">{vatLoomStatusLabel}</p>
+			<p class="panel-status">Available now on Shopify</p>
 			<p>{vatLoomConfig.description}</p>
 			<a
 				class="panel-link"
-				href={vatLoomPanelHref}
-				target={vatLoomPanelExternal ? "_blank" : undefined}
-				rel={vatLoomPanelExternal ? "noopener noreferrer" : undefined}
+				href={vatLoomConfig.listingUrl}
+				target="_blank"
+				rel="noopener noreferrer"
 			>
-				{vatLoomPanelLabel} <span aria-hidden="true">→</span>
+				Start free trial <span aria-hidden="true">→</span>
 			</a>
 		</aside>
 	</section>

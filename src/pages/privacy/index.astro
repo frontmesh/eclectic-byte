@@ -3,7 +3,7 @@ import PageLayout from "../../layouts/PageLayout.astro";
 import { buildAbsoluteUrl, siteConfig, vatLoomConfig } from "../../site-config";
 
 const description =
-	"How Eclectic Byte handles launch-update emails, website data, and links to the VatLoom app privacy policy.";
+	"How Eclectic Byte handles website data and contact emails, and links to the VatLoom app privacy policy.";
 const contactEmail = siteConfig.founder.email;
 const privacyUrl = buildAbsoluteUrl(siteConfig.privacyPath);
 const structuredData = privacyUrl
@@ -24,8 +24,8 @@ const structuredData = privacyUrl
 	pathname={siteConfig.privacyPath}
 	eyebrow="Privacy"
 	heading="Privacy policy"
-	intro="How I handle launch-update emails on this site, and where to find the VatLoom app policy."
-	meta={{ datetime: "2026-10-21", label: "Last updated October 21, 2026" }}
+	intro="How I handle website data and contact emails, and where to find the VatLoom app policy."
+	meta={{ datetime: "2026-12-28", label: "Last updated December 28, 2026" }}
 	ogType="article"
 	structuredData={structuredData}
 >
@@ -36,36 +36,17 @@ const structuredData = privacyUrl
 			questions or requests, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
 		</p>
 
-		<h2>Launch-update emails</h2>
-		<p>
-			If you submit your email address to get VatLoom launch updates, I collect that address
-			and the subscription date. I use it only to send updates about VatLoom's launch. I do
-			not use it for unrelated marketing.
-		</p>
-		<p>
-			I use Buttondown to manage the list and send these emails. Buttondown processes the
-			email address on my behalf. You can read
-			<a
-				href="https://buttondown.com/legal/privacy"
-				target="_blank"
-				rel="noopener noreferrer">Buttondown's privacy policy</a
-			>.
-		</p>
-		<p>
-			I rely on your consent. You can withdraw it at any time using the unsubscribe link in
-			every email or by emailing me. I keep your address while you are subscribed. After you
-			unsubscribe, I will stop sending you launch updates, and you can ask me to delete your
-			address. I do not sell it or share it for advertising.
-		</p>
-
 		<h2>This website</h2>
 		<p>
 			This site is hosted on Cloudflare Pages. Cloudflare processes requests on my behalf so
 			the site can be served. I do not add analytics or advertising cookies to this site.
 		</p>
+
+		<h2>Contact emails</h2>
 		<p>
-			The signup form submits to Buttondown. Buttondown's confirmation page may set its own
-			cookies; its privacy policy explains how Buttondown handles that data.
+			If you email me, I use your email address and the contents of your message only to
+			reply and handle your request. I do not add you to a mailing list or use the address
+			for marketing.
 		</p>
 
 		<h2>VatLoom app data</h2>
@@ -81,8 +62,8 @@ const structuredData = privacyUrl
 
 		<h2>Your rights</h2>
 		<p>
-			You can ask for access, correction, deletion, or a copy of your launch-update email
-			data, and you can object to processing or withdraw consent. Email
+			You can ask for access, correction, deletion, or a copy of any personal data I hold
+			about you, and you can object to processing. Email
 			<a href={`mailto:${contactEmail}`}>{contactEmail}</a>. You can also complain to the
 			<a
 				href="https://www.autoriteitpersoonsgegevens.nl/en"

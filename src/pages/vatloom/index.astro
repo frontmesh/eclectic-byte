@@ -1,61 +1,32 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SampleReport from "../../components/SampleReport.astro";
-import { buildAbsoluteUrl, siteConfig, vatLoomConfig } from "../../site-config";
+import { buildAbsoluteUrl, vatLoomConfig } from "../../site-config";
 
 const pageTitle = `${vatLoomConfig.productName} — EU OSS VAT reporting for Shopify`;
 const pageUrl = buildAbsoluteUrl(vatLoomConfig.path);
-const isLive = vatLoomConfig.status === "live";
 
-if (isLive && !vatLoomConfig.listingUrl) {
-	throw new Error("vatLoomConfig.listingUrl must be set before VatLoom can be marked live.");
+if (!vatLoomConfig.listingUrl) {
+	throw new Error("vatLoomConfig.listingUrl must be set before VatLoom can be published.");
 }
 
 if (!vatLoomConfig.privacyUrl || !vatLoomConfig.supportUrl) {
 	throw new Error("vatLoomConfig.privacyUrl and supportUrl must be set before VatLoom can be published.");
 }
 
-if (!isLive && !vatLoomConfig.buttondownUsername) {
-	throw new Error("vatLoomConfig.buttondownUsername must be set for the launch signup.");
-}
-
-const pageDescription = isLive
-	? `${vatLoomConfig.description} Start a ${vatLoomConfig.trialDays}-day free trial.`
-	: `${vatLoomConfig.description} Get an email when the Shopify app is approved.`;
+const pageDescription = `${vatLoomConfig.description} Start a ${vatLoomConfig.trialDays}-day free trial.`;
+const listingHref = vatLoomConfig.listingUrl;
 const supportHref = vatLoomConfig.supportUrl;
 const supportLabel = "Read the support page";
-const buttondownAction = `https://buttondown.com/api/emails/embed-subscribe/${vatLoomConfig.buttondownUsername}`;
 const priceFormatter = new Intl.NumberFormat("en-US", {
 	style: "currency",
 	currency: vatLoomConfig.currency
 });
 const monthlyPrice = priceFormatter.format(vatLoomConfig.priceMonthly);
 const annualPrice = priceFormatter.format(vatLoomConfig.priceAnnual);
-
-type CtaMode = "live" | "embedded";
-
-let ctaMode: CtaMode = "embedded";
-let primaryHref = "#launch-list";
-let primaryLabel = "Notify me when it's live";
-let primaryExternal = false;
-
-if (isLive) {
-	ctaMode = "live";
-	primaryHref = vatLoomConfig.listingUrl;
-	primaryLabel = `Start your ${vatLoomConfig.trialDays}-day free trial`;
-	primaryExternal = true;
-}
-
-const statusLabel = isLive ? "Available on the Shopify App Store" : "In Shopify review";
-const statusCopy = isLive
-	? "Install VatLoom from the Shopify App Store and start your free trial."
-	: "Get an email when VatLoom is approved. I'll send the install link.";
-const launchHeading = isLive
-	? "Start your free trial."
-	: "Get the install link when VatLoom is approved.";
-const launchCopy = isLive
-	? "Install VatLoom from the Shopify App Store and start your free trial."
-	: "I'll only email you about VatLoom's launch. Unsubscribe anytime.";
+const primaryLabel = `Start your ${vatLoomConfig.trialDays}-day free trial`;
+const statusLabel = "Available on the Shopify App Store";
+const statusCopy = "Install VatLoom from the Shopify App Store and start your free trial.";
 
 const faqs = [
 	{
@@ -97,7 +68,24 @@ const structuredData = pageUrl
 				applicationCategory: "BusinessApplication",
 				operatingSystem: "Shopify Admin",
 				description: vatLoomConfig.description,
-				url: pageUrl
+				url: pageUrl,
+				installUrl: listingHref,
+				offers: [
+					{
+						"@type": "Offer",
+						name: "Monthly",
+						price: vatLoomConfig.priceMonthly,
+						priceCurrency: vatLoomConfig.currency,
+						url: listingHref
+					},
+					{
+						"@type": "Offer",
+						name: "Annual",
+						price: vatLoomConfig.priceAnnual,
+						priceCurrency: vatLoomConfig.currency,
+						url: listingHref
+					}
+				]
 			},
 			{
 				"@context": "https://schema.org",
@@ -129,14 +117,14 @@ const structuredData = pageUrl
 				{vatLoomConfig.description} Review the figures before you file, or export the working
 				papers for your accountant.
 			</p>
-			<p class:list={["product-status", { "product-status-live": isLive }]}>{statusLabel}</p>
+			<p class="product-status">{statusLabel}</p>
 			<p class="product-status-copy">{statusCopy}</p>
 			<div class="product-actions">
 				<a
 					class="button button-primary"
-					href={primaryHref}
-					target={primaryExternal ? "_blank" : undefined}
-					rel={primaryExternal ? "noopener noreferrer" : undefined}
+					href={listingHref}
+					target="_blank"
+					rel="noopener noreferrer"
 				>
 					{primaryLabel}
 				</a>
@@ -294,9 +282,9 @@ const structuredData = pageUrl
 			<div class="pricing-actions">
 				<a
 					class="button button-primary"
-					href={primaryHref}
-					target={primaryExternal ? "_blank" : undefined}
-					rel={primaryExternal ? "noopener noreferrer" : undefined}
+					href={listingHref}
+					target="_blank"
+					rel="noopener noreferrer"
 				>
 					{primaryLabel}
 				</a>
@@ -322,68 +310,24 @@ const structuredData = pageUrl
 		</div>
 	</section>
 
-	<section class="product-section" id="launch-list">
-		<div class="launch-card">
-			<p class="eyebrow">{isLive ? "Get started" : "Launch updates"}</p>
-			<h2>{launchHeading}</h2>
-			<p class="launch-copy">{launchCopy}</p>
-
-			{
-				ctaMode === "embedded" && (
-					<form
-						class="launch-form"
-						action={buttondownAction}
-						method="post"
-						target="_blank"
-					>
-						<label for="launch-email">Email address</label>
-						<input type="hidden" name="embed" value="1" />
-						<input type="hidden" name="tag" value="vatloom" />
-						<div class="launch-form-row">
-							<input
-								id="launch-email"
-								type="email"
-								name="email"
-								autocomplete="email"
-								inputmode="email"
-								placeholder="you@example.com"
-								aria-describedby="launch-consent"
-								required
-							/>
-							<button class="button button-primary" type="submit">
-								Notify me
-							</button>
-						</div>
-						<p class="launch-consent" id="launch-consent">
-							I'll only use your email to send VatLoom launch updates. Unsubscribe
-							anytime.{" "}
-							<a
-								href={siteConfig.privacyPath}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								Privacy policy
-							</a>.
-						</p>
-					</form>
-				)
-			}
-
-			{
-				ctaMode === "live" && (
-					<div class="launch-actions">
-						<a
-							class="button button-primary"
-							href={primaryHref}
-							target={primaryExternal ? "_blank" : undefined}
-							rel={primaryExternal ? "noopener noreferrer" : undefined}
-						>
-							{primaryLabel}
-						</a>
-					</div>
-				)
-			}
-
+	<section class="product-section" id="get-started">
+		<div class="start-card">
+			<p class="eyebrow">Get started</p>
+			<h2>Start your free trial.</h2>
+			<p class="start-copy">
+				Install VatLoom from the Shopify App Store and start your {vatLoomConfig.trialDays}-day
+				free trial.
+			</p>
+			<div class="start-actions">
+				<a
+					class="button button-primary"
+					href={listingHref}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{primaryLabel}
+				</a>
+			</div>
 			<p class="product-support">
 				Questions? <a href={supportHref}>{supportLabel}</a>.{" "}
 				<a
@@ -425,7 +369,7 @@ const structuredData = pageUrl
 	.section-heading h2,
 	.product-band h2,
 	.pricing-card h2,
-	.launch-card h2,
+	.start-card h2,
 	.step h3 {
 		font-family: "Instrument Serif", serif;
 		font-weight: 400;
@@ -455,7 +399,7 @@ const structuredData = pageUrl
 		padding: 0.35rem 0.7rem;
 		border: 1px solid var(--color-border);
 		border-radius: 999px;
-		color: var(--color-accent-deep);
+		color: var(--color-ink);
 		font-size: 0.76rem;
 		font-weight: 700;
 		letter-spacing: 0.14em;
@@ -468,10 +412,6 @@ const structuredData = pageUrl
 		height: var(--space-2);
 		border-radius: 999px;
 		background: var(--color-accent);
-	}
-
-	.product-status-live {
-		color: var(--color-ink);
 	}
 
 	.product-status-copy {
@@ -750,7 +690,7 @@ const structuredData = pageUrl
 		line-height: 1.7;
 	}
 
-	.launch-card {
+	.start-card {
 		padding: var(--space-8);
 		background: var(--color-card-panel);
 		border: 1px solid var(--color-border);
@@ -758,59 +698,19 @@ const structuredData = pageUrl
 		box-shadow: var(--shadow-soft);
 	}
 
-	.launch-card h2 {
+	.start-card h2 {
 		max-width: 18ch;
 		font-size: clamp(2.25rem, 4vw, 3.5rem);
 	}
 
-	.launch-copy {
+	.start-copy {
 		max-width: 44rem;
 		margin: var(--space-4) 0 0;
 		color: var(--color-muted);
 		line-height: 1.7;
 	}
 
-	.launch-form {
-		max-width: 40rem;
-		margin-top: var(--space-6);
-	}
-
-	.launch-form label {
-		display: block;
-		margin-bottom: var(--space-2);
-		font-weight: 700;
-	}
-
-	.launch-form-row {
-		display: flex;
-		gap: var(--space-2);
-		flex-wrap: wrap;
-	}
-
-	.launch-form input {
-		flex: 1 1 16rem;
-		min-width: 0;
-		padding: 0.85rem 1rem;
-		border: 1px solid var(--color-border);
-		border-radius: 999px;
-		background: var(--color-on-dark);
-		color: var(--color-ink);
-		font: inherit;
-	}
-
-	.launch-form input:focus {
-		outline: 2px solid var(--color-accent);
-		outline-offset: 2px;
-	}
-
-	.launch-consent {
-		margin: var(--space-3) 0 0;
-		color: var(--color-muted);
-		font-size: 0.8rem;
-		line-height: 1.6;
-	}
-
-	.launch-actions {
+	.start-actions {
 		display: flex;
 		align-items: center;
 		gap: var(--space-4);
@@ -863,7 +763,7 @@ const structuredData = pageUrl
 		.product-hero h1,
 		.section-heading h2,
 		.pricing-card h2,
-		.launch-card h2 {
+		.start-card h2 {
 			max-width: none;
 		}
 
