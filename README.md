@@ -69,3 +69,7 @@ Notes:
 
 - Node is pinned for Pages builds via [`.node-version`](/Users/vv/Projects/Marketing/eclectic-byte/.node-version) because Pages does not use `package.json` `engines` detection for build image version selection.
 - Do not add a Pages `wrangler.toml` or `wrangler.jsonc` unless you intentionally move this project to Wrangler-managed deployment or Pages Functions config. The current setup is for dashboard Git integration.
+
+## Staging
+
+Pushing a finished feature or bugfix branch creates a Cloudflare Pages branch preview deployment, used as staging. Before merging to `main`, verify the changed route at `https://<branch-slug>.eclectic-byte.pages.dev/`, replacing `/` in the branch name with `-`. If the preview build does not start automatically, trigger it from the Cloudflare Pages dashboard.
