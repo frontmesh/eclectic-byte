@@ -1,17 +1,9 @@
 ---
-const rows = [
-	{ country: "Germany", rate: "19%", taxable: "12,480.00", vat: "2,371.20", gross: "14,851.20" },
-	{ country: "France", rate: "20%", taxable: "8,920.00", vat: "1,784.00", gross: "10,704.00" },
-	{ country: "Netherlands", rate: "21%", taxable: "6,340.00", vat: "1,331.40", gross: "7,671.40" },
-	{ country: "Spain", rate: "21%", taxable: "4,780.00", vat: "1,003.80", gross: "5,783.80" },
-	{ country: "Ireland", rate: "23%", taxable: "2,150.00", vat: "494.50", gross: "2,644.50" }
-];
-
-const totals = {
-	taxable: "34,670.00",
-	vat: "6,984.90",
-	gross: "41,654.90"
-};
+import {
+	formatSampleAmount,
+	sampleReportRows,
+	sampleReportTotals
+} from "../data/sample-report";
 ---
 
 <div class="sample-report">
@@ -35,15 +27,15 @@ const totals = {
 			</thead>
 			<tbody>
 				{
-					rows.map((row) => (
+					sampleReportRows.map((row) => (
 						<tr>
 							<th scope="row">
 								<span class="sample-report-country">{row.country}</span>
 								<span class="sample-report-rate">{row.rate}</span>
 							</th>
-							<td>{row.taxable}</td>
-							<td>{row.vat}</td>
-							<td>{row.gross}</td>
+							<td>{formatSampleAmount(row.taxable)}</td>
+							<td>{formatSampleAmount(row.vat)}</td>
+							<td>{formatSampleAmount(row.gross)}</td>
 						</tr>
 					))
 				}
@@ -51,9 +43,9 @@ const totals = {
 			<tfoot>
 				<tr>
 					<th scope="row">Total</th>
-					<td>{totals.taxable}</td>
-					<td>{totals.vat}</td>
-					<td>{totals.gross}</td>
+					<td>{formatSampleAmount(sampleReportTotals.taxable)}</td>
+					<td>{formatSampleAmount(sampleReportTotals.vat)}</td>
+					<td>{formatSampleAmount(sampleReportTotals.gross)}</td>
 				</tr>
 			</tfoot>
 		</table>
