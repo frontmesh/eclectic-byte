@@ -72,4 +72,4 @@ Notes:
 
 ## Staging
 
-Pushing a finished feature or bugfix branch creates a Cloudflare Pages branch preview deployment, used as staging. Before merging to `main`, verify the changed route at `https://<branch-slug>.eclectic-byte.pages.dev/`, replacing `/` in the branch name with `-`. If the preview build does not start automatically, trigger it from the Cloudflare Pages dashboard.
+There is no separate staging project or `staging` branch. Pushing a finished feature or bugfix branch creates a Cloudflare Pages preview deployment, which is used as staging. Find its URL with `wrangler pages deployment list --project-name eclectic-byte` and use the deployment URL (`https://<deployment-id>.eclectic-byte.pages.dev/`). Branch aliases such as `feature.eclectic-byte.pages.dev` are not reliable for every branch. Before merging to `main`, verify the changed route on the deployment URL. If the preview build does not start automatically, trigger it from the Cloudflare Pages dashboard.
