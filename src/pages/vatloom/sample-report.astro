@@ -13,7 +13,7 @@ import {
 const path = `${vatLoomConfig.path}sample-report/`;
 const pageTitle = `Sample OSS VAT report | ${vatLoomConfig.productName}`;
 const pageDescription =
-	"An illustrative VatLoom OSS report for Q3 2026 showing country-and-rate totals, refund corrections, review flags, and CSV or XLSX exports.";
+	"A sample VatLoom OSS report for Q3 2026 with country-and-rate totals, refund corrections, review flags, and CSV or XLSX exports.";
 const pageUrl = buildAbsoluteUrl(path);
 const structuredData = pageUrl
 	? {
@@ -31,15 +31,14 @@ const structuredData = pageUrl
 	title={pageTitle}
 	description={pageDescription}
 	pathname={path}
-	eyebrow="VatLoom sample report"
-	heading="What the OSS report looks like."
-	intro="An illustrative Q3 2026 report for a sample Shopify store dispatching from the Netherlands. All figures are invented and for illustration only."
+	eyebrow="VatLoom"
+	heading="Sample OSS report"
+	intro="A Q3 2026 example for a Shopify store dispatching from the Netherlands. The figures and order numbers are invented."
 	structuredData={structuredData}
 >
 	<article class="sample-report-sheet">
 		<header class="report-header">
 			<div>
-				<p class="report-kicker">Sample OSS report</p>
 				<p class="report-period">Q3 2026 · EUR</p>
 				<p class="report-meta">Member State of dispatch: Netherlands</p>
 			</div>
@@ -88,16 +87,16 @@ const structuredData = pageUrl
 				</table>
 			</div>
 			<p class="report-note">
-				Same-quarter refunds are applied to these totals. Later refunds are shown separately as
-				corrections.
+				These totals include the same-quarter refunds below. Later refunds are shown
+				separately as corrections.
 			</p>
 		</section>
 
 		<section class="report-section" aria-labelledby="refunds-heading">
 			<h2 id="refunds-heading">Refunds and corrections</h2>
 			<p class="report-section-copy">
-				Same-quarter refunds reduce the current quarter. Refunds for an earlier quarter are
-				kept as corrections to the original period.
+				Same-quarter refunds reduce this quarter. Refunds for an earlier quarter are recorded
+				as corrections to that period.
 			</p>
 
 			<h3>Same-quarter refunds (included in Q3 totals)</h3>
@@ -135,7 +134,7 @@ const structuredData = pageUrl
 				</table>
 			</div>
 
-			<h3>Prior-quarter corrections (reported against the original quarter)</h3>
+			<h3>Corrections to earlier quarters</h3>
 			<div class="table-scroll">
 				<table>
 					<caption class="sr-only">Prior-quarter refund corrections</caption>
@@ -176,8 +175,7 @@ const structuredData = pageUrl
 		<section class="report-section" aria-labelledby="flags-heading">
 			<h2 id="flags-heading">Review flags ({sampleReviewFlags.length})</h2>
 			<p class="report-section-copy">
-				Orders with incomplete tax lines, unresolved refunds, or other edge cases are flagged
-				before you rely on the totals.
+				Orders that need a second look before you rely on the totals.
 			</p>
 			<div class="table-scroll">
 				<table>
@@ -215,8 +213,7 @@ const structuredData = pageUrl
 		<section class="report-section" aria-labelledby="exports-heading">
 			<h2 id="exports-heading">Exports</h2>
 			<p class="report-section-copy">
-				The summary and working papers export as CSV or XLSX files for your records, your
-				accountant, or your own review.
+				Download the summary and working papers as CSV or XLSX files.
 			</p>
 			<ul class="export-list" aria-label="Available export formats">
 				<li>CSV</li>
@@ -226,8 +223,8 @@ const structuredData = pageUrl
 
 		<footer class="report-footer">
 			<p>
-				Illustrative figures only. This sample does not show real merchant data, is not tax
-				advice, and does not file or submit an OSS return.
+				VatLoom prepares reporting figures and working papers. It does not file or submit the
+				OSS return, and it is not tax advice.
 			</p>
 		</footer>
 	</article>
@@ -274,15 +271,6 @@ const structuredData = pageUrl
 		flex-wrap: wrap;
 		padding-bottom: var(--space-6);
 		border-bottom: 1px solid var(--color-border);
-	}
-
-	.report-kicker {
-		margin: 0;
-		color: var(--color-accent-deep);
-		font-size: 0.76rem;
-		font-weight: 700;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
 	}
 
 	.report-period {
